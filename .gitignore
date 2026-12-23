@@ -1,0 +1,13 @@
+# IDE settings
+.vscode/
+
+# Logs, reports, and secrets
+*.csv
+*.log
+.env
+*.key
+*.pem
+
+# Python
+__pycache__/
+.venv/
