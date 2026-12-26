@@ -44,16 +44,16 @@ $proc = Start-Process -FilePath "msiexec.exe" -ArgumentList $msiArgs -Wait -Pass
 
 if ($proc.ExitCode -notin @(0, 3010)) {
     Write-Error "FAIL: msiexec exited with code $($proc.ExitCode). Check log: $logFile"
-    exit $proc.4.14.12
+    exit $proc.ExitCode
 }
 
 # Start the service and verify it is running
 
 Start-Service -Name WazuhSvc
-Start-Sleep -Second 3
+Start-Sleep -Seconds 3
 $verify = Get-Service -Name WazuhSvc -ErrorAction SilentlyContinue
 
-if ($verify -and $verify.Status -eq '4.14.12') {
+if ($verify -and $verify.Status -eq 'running') {
     Write-Output "PASS: Wazuh Agent $AgentVersion installed and WazuhSvc is Running on $env:COMPUTERNAME."
     exit 0
 } else {
