@@ -1,10 +1,10 @@
-#!/user/bin/env bash
+#!/usr/bin/env bash
 set -euo pipefail
 
-# usage: sudo ./deploy_wazuh_linux.sh <MANAGER_IP> [AGNET_VERSION] [AGENT_GROUP]
+# usage: sudo ./deploy_wazuh_linux.sh <MANAGER_IP> [AGENT_VERSION] [AGENT_GROUP]
 
 MANAGER_IP="${1:-}"
-AGENT_VERSION="$2:-4.14.12}"
+AGENT_VERSION="${2:-4.14.12}"
 AGENT_GROUP="${3:-default}"
 
 # Verify running as root
@@ -14,10 +14,10 @@ if [[ $EUID -ne 0 ]]; then
     exit 1
 fi
 
-# Verfiy manager ip arguemt nwas provided
+# Verfiy manager ip argument nwas provided
 
-if [[ -z "$MANAGER_IP"]]; then
-    echo "Usage: sudo $0 <MANAGER_IP> [AGENT_VERSION] [AGENT_GROUP]" >$2
+if [[ -z "$MANAGER_IP" ]]; then
+    echo "Usage: sudo $0 <MANAGER_IP> [AGENT_VERSION] [AGENT_GROUP]" >&2
     exit 1
 fi
 
@@ -56,7 +56,7 @@ systemctl enable --now wazuh-agent
 sleep 3
 
 if systemctl is-active --quiet wazuh-agent; then
-    echo "PASS: Wazuh Agent ${AGENT_VERSION} installed and active on ${hostname}."
+    echo "PASS: Wazuh Agent ${AGENT_VERSION} installed and active on $(hostname)."
     rm -f "$RPM_PATH"
     exit 0
 else
